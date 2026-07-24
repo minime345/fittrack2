@@ -438,6 +438,23 @@ body {
   background: rgb(221 243 237 / 0.84);
   color: #116d69;
 }
+.fit-shell .fit-reason-chip {
+  display: inline-flex;
+  min-height: 2rem;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid rgb(74 222 128 / 0.28);
+  border-radius: 999px;
+  background: rgb(8 51 44 / 0.88);
+  color: #dcfce7;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 750;
+  line-height: 1.15;
+}
+.fit-shell .fit-reason-chip > span:first-child {
+  color: #4ade80;
+}
 .fit-shell input,
 .fit-shell select,
 .fit-shell textarea {
@@ -625,3 +642,31 @@ html.theme-dark .fit-shell .fit-visual-frame {
   background: #17231b;
   box-shadow: 0 28px 70px rgb(0 0 0 / 0.38), inset 0 1px rgb(228 190 137 / 0.06);
 }
+
+/* Workout recommendation reasons need their own explicit contrast in both
+   themes; inherited green utilities made pale chips unreadable. */
+.fit-shell .fit-reasons-panel {
+  border-color: rgb(20 125 120 / 0.24);
+  background: rgb(221 243 237 / 0.58);
+}
+.fit-shell .fit-reasons-label { color: #41635f; }
+.fit-shell .fit-reason-chip {
+  border-color: rgb(20 125 120 / 0.30);
+  background: #d7ece6;
+  color: #174d49;
+  box-shadow: inset 0 1px rgb(255 255 255 / 0.62);
+}
+.fit-shell .fit-reason-chip > span:first-child { color: #ef5f50; }
+
+html.theme-dark .fit-shell .fit-reasons-panel {
+  border-color: rgb(212 168 83 / 0.28);
+  background: rgb(10 20 13 / 0.50);
+}
+html.theme-dark .fit-shell .fit-reasons-label { color: #b9ad99; }
+html.theme-dark .fit-shell .fit-reason-chip {
+  border-color: rgb(212 168 83 / 0.34);
+  background: #263529;
+  color: #f2eadc;
+  box-shadow: inset 0 1px rgb(255 248 230 / 0.05);
+}
+html.theme-dark .fit-shell .fit-reason-chip > span:first-child { color: #d4a853; }

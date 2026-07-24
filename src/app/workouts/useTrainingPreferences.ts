@@ -45,10 +45,11 @@ export function useTrainingPreferences() {
         goal: training?.goal || nutrition?.goal || defaults.goal,
       };
       const equipmentMigration: Partial<Record<Equipment, Equipment>> = {
+        home: "bodyweight",
         rings: "streetWorkout",
-        kettlebell: "home",
-        trx: "home",
-        resistanceBands: "home",
+        kettlebell: "dumbbells",
+        trx: "bodyweight",
+        resistanceBands: "bodyweight",
       };
       const migratedEquipment =
         equipmentMigration[merged.equipment as Equipment] || merged.equipment;

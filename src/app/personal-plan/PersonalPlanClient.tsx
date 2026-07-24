@@ -31,9 +31,29 @@ import { PlanOverview } from "./components/PlanOverview";
 import { PlanGuide } from "./components/PlanGuide";
 import { AccountPlanPrompt } from "./components/AccountPlanPrompt";
 import { AccountPlanModal } from "./components/AccountPlanModal";
+import { CalculatorPlanModal } from "./components/CalculatorPlanModal";
 import { WorkoutPlanPrompt } from "./components/WorkoutPlanPrompt";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+
+type CalculatorProfile = {
+  age?: number | null;
+  weight?: number | null;
+  height?: number | null;
+  gender?: string | null;
+  activity?: number | null;
+  calories?: number | null;
+  proteinMin?: number | null;
+  proteinMax?: number | null;
+};
+
+const hasCompleteCalculatorProfile = (profile?: CalculatorProfile | null) =>
+  Number(profile?.age) > 0 &&
+  Number(profile?.weight) > 0 &&
+  Number(profile?.height) > 0 &&
+  Number(profile?.activity) > 0 &&
+  Number(profile?.calories) > 0 &&
+  (profile?.gender === "male" || profile?.gender === "female");
 
 const refreshSavedRecipeData = (savedPlan: DayPlan[]): DayPlan[] => savedPlan.map((day) => {
   const refreshedMeals = Object.fromEntries(
@@ -56,10 +76,18 @@ export default function PersonalPlanPage() {
   const queryCalories = Number(searchParams.get("calories"));
   const hasQueryCalculatorValue =
     Number.isFinite(queryCalories) && queryCalories > 0;
+  const hasQueryCalculatorProfile = hasQueryCalculatorValue && hasCompleteCalculatorProfile({
+    age: Number(searchParams.get("age")),
+    weight: Number(searchParams.get("weight")),
+    height: Number(searchParams.get("height")),
+    gender: searchParams.get("gender"),
+    activity: Number(searchParams.get("activity")),
+    calories: queryCalories,
+  });
   const requestedCalories = hasQueryCalculatorValue ? queryCalories : 2000;
   const [baseCalories, setBaseCalories] = useState(requestedCalories);
   const [hasCalculatorProfile, setHasCalculatorProfile] = useState(
-    hasQueryCalculatorValue,
+    hasQueryCalculatorProfile,
   );
   const [savedProteinRange, setSavedProteinRange] = useState<[number, number] | null>(null);
  const currentYear = new Date().getFullYear();
@@ -90,6 +118,7 @@ const [lang, setLang] = useState<Lang>("bg"); // default bg
   // ÐÐ¾Ð²Ð¸Ñ‚Ðµ ÑÑ‚ÐµÐ¹Ñ‚Ð¾Ð²Ðµ Ð·Ð° Ð¼Ð¾Ð´Ð°Ð»Ð½Ð¸Ñ Ð¿Ñ€Ð¾Ð·Ð¾Ñ€ÐµÑ†
   const [showModal, setShowModal] = useState(false);
   const [showAccountPlanModal, setShowAccountPlanModal] = useState(false);
+  const [showCalculatorPlanModal, setShowCalculatorPlanModal] = useState(false);
 
   const [selectedMeal, setSelectedMeal] = useState<Meal | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<{ dayIndex: number; mealType: PlanMealType } | null>(null);
@@ -116,15 +145,11 @@ const [lang, setLang] = useState<Lang>("bg"); // default bg
       let calculatorCalories: number | null = null;
       const calculatorRaw = localStorage.getItem("fittrack-calculator-profile-v1");
       if (calculatorRaw) {
-        const calculatorProfile = JSON.parse(calculatorRaw) as {
-          calories?: number | null;
-          proteinMin?: number | null;
-          proteinMax?: number | null;
-        };
+        const calculatorProfile = JSON.parse(calculatorRaw) as CalculatorProfile;
         if (Number.isFinite(calculatorProfile.calories)) {
           calculatorCalories = calculatorProfile.calories!;
-          setHasCalculatorProfile(true);
         }
+        if (hasCompleteCalculatorProfile(calculatorProfile)) setHasCalculatorProfile(true);
         if (Number.isFinite(calculatorProfile.proteinMin) && Number.isFinite(calculatorProfile.proteinMax)) {
           setSavedProteinRange([calculatorProfile.proteinMin!, calculatorProfile.proteinMax!]);
         }
@@ -179,12 +204,12 @@ const [lang, setLang] = useState<Lang>("bg"); // default bg
           supabase.from("saved_meal_plans").select("settings, plan_data").eq("user_id", user.id).eq("is_active", true).order("updated_at", { ascending: false }).limit(1).maybeSingle(),
           supabase.from("recipe_preferences").select("recipe_slug").eq("user_id", user.id).eq("preference", "favorite"),
         ]);
-        const calculator = profileResult.data?.calculator_profile as { calories?: number; proteinMin?: number; proteinMax?: number } | undefined;
+        const calculator = profileResult.data?.calculator_profile as CalculatorProfile | undefined;
         if (calculator && Object.keys(calculator).length) {
           localStorage.setItem("fittrack-calculator-profile-v1", JSON.stringify(calculator));
           if (!searchParams.has("calories") && Number.isFinite(calculator.calories)) setBaseCalories(calculator.calories!);
           if (Number.isFinite(calculator.proteinMin) && Number.isFinite(calculator.proteinMax)) setSavedProteinRange([calculator.proteinMin!, calculator.proteinMax!]);
-          setHasCalculatorProfile(Number.isFinite(calculator.calories));
+          setHasCalculatorProfile((current) => current || hasCompleteCalculatorProfile(calculator));
         }
         const favoriteSlugs = (preferencesResult.data || []).map((item) => item.recipe_slug);
         if (favoriteSlugs.length) {
@@ -267,7 +292,7 @@ const dietLabels: Record<Diet, string> = t.Main.diet;
   const filterMeatFromPool = (mealsList: typeof meals): typeof meals => filterByMeatType(mealsList, excludedSources);
 
 useEffect(() => {
-  if (showModal || showAccountPlanModal) {
+  if (showModal || showAccountPlanModal || showCalculatorPlanModal) {
     document.body.style.overflow = "hidden";
   } else {
     document.body.style.overflow = "";
@@ -276,19 +301,53 @@ useEffect(() => {
   return () => {
     document.body.style.overflow = "";
   };
-}, [showModal, showAccountPlanModal]);
+}, [showModal, showAccountPlanModal, showCalculatorPlanModal]);
 
-const maybeShowAccountPlanModal = async () => {
-  const promptKey = "fittrack-account-plan-prompt-v1";
+useEffect(() => {
+  if (!planStorageReady || !cloudStorageReady || hasCalculatorProfile) return;
+  const promptKey = "fittrack-calculator-plan-prompt-v1";
   if (sessionStorage.getItem(promptKey)) return;
-  sessionStorage.setItem(promptKey, "shown");
 
-  if (isSupabaseConfigured) {
-    const { data } = await createClient().auth.getUser();
-    if (data.user) return;
-  }
-  setShowAccountPlanModal(true);
-};
+  const timeout = window.setTimeout(() => {
+    sessionStorage.setItem(promptKey, "shown");
+    setShowCalculatorPlanModal(true);
+  }, 450);
+
+  return () => window.clearTimeout(timeout);
+}, [planStorageReady, cloudStorageReady, hasCalculatorProfile]);
+
+useEffect(() => {
+  if (!cloudStorageReady || !hasCalculatorProfile || weeklyPlan.length !== 7) return;
+
+  const trigger = document.getElementById("account-plan-prompt-trigger");
+  if (!trigger) return;
+
+  let cancelled = false;
+  let checkingAccount = false;
+  const promptKey = "fittrack-account-plan-prompt-v2";
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting) || checkingAccount) return;
+    checkingAccount = true;
+    observer.disconnect();
+
+    void (async () => {
+      if (sessionStorage.getItem(promptKey)) return;
+      if (isSupabaseConfigured) {
+        const { data } = await createClient().auth.getUser();
+        if (data.user || cancelled) return;
+      }
+      if (cancelled) return;
+      sessionStorage.setItem(promptKey, "shown");
+      setShowAccountPlanModal(true);
+    })();
+  }, { threshold: 0.75 });
+
+  observer.observe(trigger);
+  return () => {
+    cancelled = true;
+    observer.disconnect();
+  };
+}, [cloudStorageReady, hasCalculatorProfile, weeklyPlan.length]);
 
 const regeneratePlan = () => {
   const dailyCalories = getTargetCalories(goal, baseCalories);
@@ -305,7 +364,6 @@ const regeneratePlan = () => {
   setWeeklyPlan(weekPlan);
   setSwapHistory({});
   setGeneratedSettings({ baseCalories, goal, diet, excludedSources: [...excludedSources], planStyle });
-  void maybeShowAccountPlanModal();
 };
 
 useEffect(() => {
@@ -598,6 +656,7 @@ const changeMealWeight = (weight: number) => {
   openMeal={openMeal}
   replaceMeal={replaceMeal}
 />
+<div id="account-plan-prompt-trigger" className="h-2 w-full" aria-hidden="true" />
 
 </section>
 
@@ -628,6 +687,7 @@ const changeMealWeight = (weight: number) => {
 {/* Footer */}
       <SiteFooter t={t} currentYear={currentYear} />
       <MealModal t={t} lang={lang} showModal={showModal} selectedMeal={selectedMeal} setShowModal={setShowModal} onWeightChange={changeMealWeight} />
+      <CalculatorPlanModal lang={lang} open={showCalculatorPlanModal} onClose={() => setShowCalculatorPlanModal(false)} />
       <AccountPlanModal lang={lang} open={showAccountPlanModal} onClose={() => setShowAccountPlanModal(false)} />
  
       <Analytics />

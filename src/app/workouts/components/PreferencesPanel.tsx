@@ -42,14 +42,15 @@ export function PreferencesPanel({
           </span>
         </div>
       </div>
-      <div className="mt-4 rounded-2xl border border-green-500/15 bg-green-500/[0.04] p-3">
-        <p className="text-[10px] font-bold uppercase tracking-wider text-gray-500">
+      <div className="fit-reasons-panel mt-4 rounded-2xl border p-3">
+        <p className="fit-reasons-label text-[10px] font-bold uppercase tracking-wider">
           {lang === "bg" ? "Защо е избран" : "Why it was selected"}
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
           {matchReasons.map((reason) => (
-            <span key={reason} className="fit-chip text-[10px] text-green-200">
-              ✓ {reason}
+            <span key={reason} className="fit-reason-chip">
+              <span aria-hidden="true">✓</span>
+              <span>{reason}</span>
             </span>
           ))}
         </div>

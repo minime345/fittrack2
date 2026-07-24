@@ -65,7 +65,6 @@ export const labels = {
 export const equipmentOptions: Equipment[] = [
   "gym",
   "dumbbells",
-  "home",
   "bodyweight",
   "streetWorkout",
 ];
