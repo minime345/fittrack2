@@ -132,8 +132,8 @@ export default function WorkoutsPage() {
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-gray-300 sm:text-lg">
               {lang === "bg"
-                ? "FitTrack събира практични тренировъчни програми, хранене и проследяване на едно място. Препоръчваме план според настройките ти, но ти винаги можеш да избереш всяка програма, която харесваш."
-                : "FitTrack brings practical workout programs, nutrition, and progress tools together. We recommend a plan based on your preferences, but you can always choose any program you like."}
+                ? "GutFuel събира практични тренировъчни програми, хранене и проследяване на едно място. Препоръчваме план според настройките ти, но ти винаги можеш да избереш всяка програма, която харесваш."
+                : "GutFuel brings practical workout programs, nutrition, and progress tools together. We recommend a plan based on your preferences, but you can always choose any program you like."}
             </p>
             <div className="mt-6 flex flex-wrap gap-2 text-xs text-gray-300">
               <span className="rounded-full border border-white/10 bg-white/5 px-3 py-2">

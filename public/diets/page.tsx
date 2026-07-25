@@ -9,7 +9,7 @@ function Logo() {
       <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-black font-bold text-xl">
         F
       </div>
-      <span className="ml-3 text-2xl font-bold text-white">FitTrack</span>
+      <span className="ml-3 text-2xl font-bold text-white">GutFuel</span>
     </div>
   );
 }

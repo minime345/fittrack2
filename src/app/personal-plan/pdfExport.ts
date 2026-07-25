@@ -299,12 +299,12 @@ export const buildPlanPDF = (params: DownloadPdfParams) => {
   COLORS = PDF_PALETTES[theme];
   const doc = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
   doc.setFont("Roboto", "normal");
-  doc.setProperties({ title: t.Main.pdfTitle, subject: "Personal nutrition plan", creator: "FitTrack" });
+  doc.setProperties({ title: t.Main.pdfTitle, subject: "Personal nutrition plan", creator: "GutFuel" });
   paintPage(doc);
 
   setTextColor(doc, COLORS.green);
   doc.setFontSize(8.5);
-  doc.text("FITTRACK", PAGE_MARGIN, 10);
+  doc.text("GUTFUEL", PAGE_MARGIN, 10);
   setTextColor(doc, COLORS.muted);
   doc.setFontSize(7);
   doc.text(lang === "bg" ? "ПЕРСОНАЛЕН СЕДМИЧЕН РЕЖИМ" : "PERSONAL WEEKLY PLAN", PAGE_WIDTH - PAGE_MARGIN, 10, { align: "right" });

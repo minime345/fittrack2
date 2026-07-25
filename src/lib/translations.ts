@@ -648,7 +648,7 @@ export const translations = {
     homepage: {
       btnCalc: "Calculate calories",
       btnPersonal: "Get personal plan",
-      Title: "Welcome to FitTrack",
+      Title: "Welcome to GutFuel",
       Text:
         "Your personal assistant for calories, meal plans and a healthy lifestyle. Calculate your daily calorie intake, explore useful plans and inspiring recipes.",
     },

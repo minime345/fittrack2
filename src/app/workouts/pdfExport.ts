@@ -246,13 +246,13 @@ export const buildWorkoutPlanPDF = (params: DownloadWorkoutPdfParams) => {
   doc.setProperties({
     title: plan.name[lang],
     subject: "Personal training plan",
-    creator: "FitTrack",
+    creator: "GutFuel",
   });
   paintPage(doc);
 
   setTextColor(doc, COLORS.green);
   doc.setFontSize(8.5);
-  doc.text("FITTRACK", PAGE_MARGIN, 10);
+  doc.text("GUTFUEL", PAGE_MARGIN, 10);
   setTextColor(doc, COLORS.muted);
   doc.setFontSize(7);
   doc.text(

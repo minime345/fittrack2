@@ -26,7 +26,7 @@ export function AuthCard({ mode }: { mode: Mode }) {
 
   const copy: Record<Mode, { title: string; text: string; button: string }> = {
     login: { title: "Welcome back", text: "Sign in to sync your plans and progress.", button: "Sign in" },
-    signup: { title: "Create your FitTrack account", text: "The rest of FitTrack stays available without an account.", button: "Create account" },
+    signup: { title: "Create your GutFuel account", text: "The rest of GutFuel stays available without an account.", button: "Create account" },
     reset: { title: "Reset your password", text: "Receive a secure code by email and enter it here.", button: "Send recovery code" },
     update: { title: "Choose a new password", text: "Use at least 8 characters for your new password.", button: "Update password" },
   };
@@ -103,7 +103,7 @@ export function AuthCard({ mode }: { mode: Mode }) {
   return (
     <main className="fit-shell flex min-h-screen items-center justify-center px-4 py-12 text-white">
       <div className="fit-surface w-full max-w-md rounded-3xl p-6 sm:p-8">
-        <Link href="/" className="text-xs font-bold text-green-400">← Back to FitTrack</Link>
+        <Link href="/" className="text-xs font-bold text-green-400">← Back to GutFuel</Link>
         <h1 className="fit-title-gradient mt-6 text-3xl font-black">{activeCopy.title}</h1>
         <p className="mt-2 text-sm leading-relaxed text-gray-400">{activeCopy.text}</p>
         <form onSubmit={submit} className="mt-6 space-y-4">

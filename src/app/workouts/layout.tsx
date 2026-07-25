@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Workout Plans | FitTrack",
+  title: "Workout Plans | GutFuel",
   description: "Personalized weekly workout plans for strength, muscle, fitness, and fat loss.",
 };
 

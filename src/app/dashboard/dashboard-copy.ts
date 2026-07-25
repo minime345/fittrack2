@@ -1,6 +1,6 @@
 export const dashboardCopy = {
   en: {
-    accountEyebrow: "Your FitTrack account",
+    accountEyebrow: "Your GutFuel account",
     welcome: "Welcome",
     intro: "See how you are progressing, update your goal, and keep your nutrition plan aligned with your current needs.",
     changePassword: "Change password",
@@ -29,7 +29,7 @@ export const dashboardCopy = {
     messages: {
       browserData: "Some saved browser data could not be read. Open the calculator or meal plan to refresh it.",
       invalidWeight: "Enter a valid weight between 20 and 500 kg.",
-      calculatorFirst: "Complete the calorie calculator first so FitTrack can recalculate your calorie target accurately.",
+      calculatorFirst: "Complete the calorie calculator first so GutFuel can recalculate your calorie target accurately.",
       selectActivity: "Select your current activity level.",
       incompleteProfile: "Your calculator profile is incomplete. Add age, height, gender, and activity level in the calculator first.",
       syncFailed: "Your browser plan was updated, but account sync failed",
@@ -57,7 +57,7 @@ export const dashboardCopy = {
     },
     compactPlan: { eyebrow: "Current plan", title: "Seven-day overview", open: "Open →", day: "Day", meals: "meals" },
     helpful: {
-      eyebrow: "Your FitTrack", title: "Tools and resources", aria: "FitTrack tools",
+      eyebrow: "Your GutFuel", title: "Tools and resources", aria: "GutFuel tools",
       links: [
         ["Calculator", "Update body details and calorie needs", "Your details"],
         ["Full meal plan", "View portions, recipes, and shopping list", "Nutrition"],
@@ -68,7 +68,7 @@ export const dashboardCopy = {
     },
   },
   bg: {
-    accountEyebrow: "Твоят FitTrack акаунт",
+    accountEyebrow: "Твоят GutFuel акаунт",
     welcome: "Здравей",
     intro: "Проследявай напредъка си, обновявай целта си и поддържай хранителния план съобразен с текущите си нужди.",
     changePassword: "Смени паролата",
@@ -125,7 +125,7 @@ export const dashboardCopy = {
     },
     compactPlan: { eyebrow: "Текущ план", title: "Преглед на седемте дни", open: "Отвори →", day: "Ден", meals: "ястия" },
     helpful: {
-      eyebrow: "Твоят FitTrack", title: "Инструменти и ресурси", aria: "FitTrack инструменти",
+      eyebrow: "Твоят GutFuel", title: "Инструменти и ресурси", aria: "GutFuel инструменти",
       links: [
         ["Калкулатор", "Обнови данните за тялото и нужните калории", "Твоите данни"],
         ["Пълен хранителен план", "Виж порциите, рецептите и списъка за пазаруване", "Хранене"],

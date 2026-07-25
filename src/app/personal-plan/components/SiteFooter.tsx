@@ -1,4 +1,5 @@
 import Link from "next/link";
+import GutFuelLogo from "@/components/GutFuelLogo";
 
 type SiteFooterProps = {
   t: any;
@@ -11,8 +12,7 @@ export function SiteFooter({ t, currentYear }: SiteFooterProps) {
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 md:grid-cols-3">
         <div>
           <div className="mb-5 flex items-center gap-3">
-            <div className="fit-logo-mark flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-green-400 to-lime-500 font-black text-black">F</div>
-            <span className="text-lg font-bold text-white">FitTrack</span>
+            <GutFuelLogo compact />
           </div>
           <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-green-400">{t.footer.contacts}</h3>
           <p className="text-sm leading-7">
@@ -49,7 +49,7 @@ export function SiteFooter({ t, currentYear }: SiteFooterProps) {
       </div>
 
       <div className="mx-auto mt-10 max-w-6xl border-t border-white/5 px-6 pt-6 text-center text-xs text-gray-500">
-        © {currentYear} FitTrack. {t.footer.rights}
+        © {currentYear} GutFuel. {t.footer.rights}
       </div>
     </footer>
   );

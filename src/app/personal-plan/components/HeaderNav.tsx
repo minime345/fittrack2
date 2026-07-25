@@ -77,7 +77,7 @@ export function HeaderNav({ t, lang, toggleLang, isOpen, setIsOpen }: HeaderNavP
         <div id="mobile-navigation" className="absolute left-0 right-0 top-full z-[110] border-t border-white/10 bg-gray-950/95 px-4 pb-5 pt-4 shadow-2xl backdrop-blur-2xl md:hidden">
           <div className="mx-auto max-h-[calc(100dvh-6.5rem)] max-w-lg overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-gradient-to-b from-gray-900/95 to-gray-950/95 p-3 shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
             <div className="px-2 pb-3 pt-1">
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-green-400">{lang === "bg" ? "Разгледай FitTrack" : "Explore FitTrack"}</p>
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-green-400">{lang === "bg" ? "Разгледай GutFuel" : "Explore GutFuel"}</p>
               <p className="mt-1 text-xs text-gray-500">{lang === "bg" ? "Всичко необходимо за твоя план" : "Everything you need for your plan"}</p>
             </div>
             <nav className="grid grid-cols-2 gap-2" aria-label="Mobile navigation">

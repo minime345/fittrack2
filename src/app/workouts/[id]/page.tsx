@@ -16,7 +16,7 @@ export async function generateMetadata({
   const program = programs.find((item) => item.id === id);
   if (!program) return {};
   return {
-    title: `${program.name.en} | FitTrack Workouts`,
+    title: `${program.name.en} | GutFuel Workouts`,
     description: program.summary.en,
   };
 }

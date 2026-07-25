@@ -13,7 +13,7 @@ function Logo() {
       <div className="w-10 h-10 bg-gradient-to-tr from-green-400 to-lime-500 rounded-full flex items-center justify-center text-black font-bold text-lg shadow-md">
         F
       </div>
-      <span className="text-xl md:text-2xl font-bold tracking-wide text-white">FitTrack</span>
+      <span className="text-xl md:text-2xl font-bold tracking-wide text-white">GutFuel</span>
     </div>
   );
 }
@@ -45,8 +45,8 @@ export default function HomePage() {
   return (
     <>
       <Head>
-        <title>FitTrack â€“ ÐšÐ°Ð»ÐºÑƒÐ»Ð°Ñ‚Ð¾Ñ€Ð¸ Ð¸ Ñ€ÐµÐ¶Ð¸Ð¼Ð¸</title>
-        <meta name="description" content="FitTrack â€“ Ð¢Ð²Ð¾ÑÑ‚ Ð»Ð¸Ñ‡ÐµÐ½ Ð°ÑÐ¸ÑÑ‚ÐµÐ½Ñ‚ Ð·Ð° Ð·Ð´Ñ€Ð°Ð²Ð¾ÑÐ»Ð¾Ð²ÐµÐ½ Ð¶Ð¸Ð²Ð¾Ñ‚" />
+        <title>GutFuel â€“ ÐšÐ°Ð»ÐºÑƒÐ»Ð°Ñ‚Ð¾Ñ€Ð¸ Ð¸ Ñ€ÐµÐ¶Ð¸Ð¼Ð¸</title>
+        <meta name="description" content="GutFuel â€“ Ð¢Ð²Ð¾ÑÑ‚ Ð»Ð¸Ñ‡ÐµÐ½ Ð°ÑÐ¸ÑÑ‚ÐµÐ½Ñ‚ Ð·Ð° Ð·Ð´Ñ€Ð°Ð²Ð¾ÑÐ»Ð¾Ð²ÐµÐ½ Ð¶Ð¸Ð²Ð¾Ñ‚" />
       </Head>
 
       <main className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-800 text-white font-sans">
@@ -94,7 +94,7 @@ export default function HomePage() {
               transition={{ duration: 0.6 }}
               className="text-4xl md:text-6xl font-extrabold text-green-400 mb-6"
             >
-              Ð”Ð¾Ð±Ñ€Ðµ Ð´Ð¾ÑˆÑŠÐ» Ð²ÑŠÐ² FitTrack
+              Ð”Ð¾Ð±Ñ€Ðµ Ð´Ð¾ÑˆÑŠÐ» Ð²ÑŠÐ² GutFuel
             </motion.h1>
 
             <motion.p
@@ -211,7 +211,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="text-center mt-10 text-sm text-gray-500">
-            Â© {currentYear} FitTrack. Ð’ÑÐ¸Ñ‡ÐºÐ¸ Ð¿Ñ€Ð°Ð²Ð° Ð·Ð°Ð¿Ð°Ð·ÐµÐ½Ð¸.
+            Â© {currentYear} GutFuel. Ð’ÑÐ¸Ñ‡ÐºÐ¸ Ð¿Ñ€Ð°Ð²Ð° Ð·Ð°Ð¿Ð°Ð·ÐµÐ½Ð¸.
           </div>
         </footer>
       </main>

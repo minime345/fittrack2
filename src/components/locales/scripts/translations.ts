@@ -6,7 +6,7 @@ export const translations = {
     personalPlan: "Персонални режими",
     plans: "Режими",
     meals: "Ястия",
-    heroTitle: "Добре дошъл във FitTrack",
+    heroTitle: "Добре дошъл в GutFuel",
     heroText:
       "Твоят личен асистент за калории, хранителни режими и здравословен начин на живот. Изчисли своя дневен калориен прием, открий полезни режими и вдъхновяващи рецепти.",
     btnCalc: "Изчисли калории",
@@ -24,7 +24,7 @@ export const translations = {
     personalPlan: "Personal Plans",
     plans: "Plans",
     meals: "Meals",
-    heroTitle: "Welcome to FitTrack",
+    heroTitle: "Welcome to GutFuel",
     heroText:
       "Your personal assistant for calories, meal plans and a healthy lifestyle. Calculate your daily calorie intake, explore useful plans and inspiring recipes.",
     btnCalc: "Calculate Calories",

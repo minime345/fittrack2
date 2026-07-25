@@ -15,8 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FitTrack — Personal Nutrition & Meal Plans",
+  title: "GutFuel — Personal Nutrition & Meal Plans",
   description: "Calculate your calorie needs and build a practical personalized meal plan.",
+  applicationName: "GutFuel",
 };
 
 export default function RootLayout({
