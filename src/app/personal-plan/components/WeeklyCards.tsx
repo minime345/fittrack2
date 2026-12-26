@@ -1,7 +1,9 @@
+import { RefreshCw } from "lucide-react";
 import type { DayPlan, Meal, PlanMealType } from "../types";
-import { groupMealPortions, shortLabel } from "../planLogic";
+import { groupMealPortions } from "../planLogic";
+import styles from "./WeeklyCards.module.css";
 
-type WeeklyCardsProps = {
+type Props = {
   t: any;
   lang: "bg" | "en";
   weeklyPlan: DayPlan[];
@@ -11,96 +13,63 @@ type WeeklyCardsProps = {
   replaceMeal: (dayIndex: number, mealType: PlanMealType, oldSlug: string) => void;
 };
 
-export function WeeklyCards({
-  t,
-  lang,
-  weeklyPlan,
-  mealTypeIcons,
-  mealTypeLabels,
-  openMeal,
-  replaceMeal,
-}: WeeklyCardsProps) {
-  return (
-    <div className="block md:hidden space-y-4">
-      {weeklyPlan.map((day, idx) => (
-        <div
-          key={idx}
-          className="fit-surface fit-card-interactive overflow-hidden rounded-2xl shadow-lg"
-        >
-          <div className="flex items-center justify-between border-b border-gray-700 bg-gray-800/80 px-4 py-3">
-            <span className="text-base font-semibold text-green-400">{t.Main.day} {idx + 1}</span>
-            <span className="rounded-full bg-green-500/15 px-2.5 py-1 text-xs font-semibold text-green-300">
-              {day.total.kcal} kcal
-            </span>
-          </div>
+const mealTypes = ["breakfast", "lunch", "dinner", "snack"] as const;
 
-          <div className="space-y-4 p-4">
-            {(["breakfast", "lunch", "dinner", "snack"] as const).map((mealType) => (
-              <div key={mealType}>
-                <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-green-400 select-none">
-                  <span>{mealTypeIcons[mealType]}</span>
-                  {mealTypeLabels[mealType]}
-                </div>
-                {day.meals[mealType].length > 0 ? (
-                  <div className="space-y-1.5">
-                    {groupMealPortions(day.meals[mealType]).map(({ meal, servings }) => (
-                      <div
-                        key={meal.slug}
-                        className="flex items-center gap-2 rounded-lg bg-gray-900/60 px-2.5 py-2 text-sm text-green-300"
-                        title={meal.name[lang]}
-                      >
-                        <span className="shrink-0 text-xl select-none">{meal.icon || "🍽️"}</span>
-                          <button
-                            onClick={() => openMeal(idx, mealType, meal)}
-                            className="min-w-0 flex-1 truncate text-left hover:text-green-400 focus:outline-none"
-                          >
-                            {meal.name[lang]}
-                          </button>
-                        {servings > 1 && (
-                          <span
-                            className="shrink-0 rounded-full bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300"
-                            title={lang === "bg" ? "Двойна порция" : "Double portion"}
-                          >
-                            ×{servings}
-                          </span>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => replaceMeal(idx, mealType, meal.slug)}
-                          className="shrink-0 rounded border border-green-500/50 px-1.5 py-0.5 text-[10px] text-green-300 hover:bg-green-500 hover:text-black"
-                          aria-label={lang === "bg" ? `Смени ${meal.name[lang]}` : `Replace ${meal.name[lang]}`}
-                        >
-                          <span aria-hidden="true">🔄</span>
+export function WeeklyCards({ t, lang, weeklyPlan, mealTypeIcons, mealTypeLabels, openMeal, replaceMeal }: Props) {
+  return (
+    <div className={styles.planner}>
+      {weeklyPlan.map((day, idx) => (
+        <article key={idx} className={styles.card}>
+          <header className={styles.header}>
+            <div className={styles.day}>
+              <span className={styles.number} aria-hidden="true">{String(idx + 1).padStart(2, "0")}</span>
+              <h3 className={styles.title}>{t.Main.day} {idx + 1}</h3>
+            </div>
+            <span className={styles.calories}><span aria-hidden="true">🔥</span> {day.total.kcal} kcal</span>
+          </header>
+          <div className={styles.meals}>
+            {mealTypes.map((type) => {
+              const portions = groupMealPortions(day.meals[type]);
+              return (
+                <section key={type}>
+                  {portions.length ? portions.map(({ meal, servings }, portionIndex) => (
+                    <div key={meal.slug} className={styles.row}>
+                      {portionIndex === 0 ? <h4 className={styles.label}><span aria-hidden="true" className={styles.emoji}>{mealTypeIcons[type]}</span> {mealTypeLabels[type]}</h4> : <span aria-hidden="true" />}
+                      <div className={styles.mealName}>
+                        <button type="button" className={styles.name} onClick={() => openMeal(idx, type, meal)}>
+                          {meal.icon && <span aria-hidden="true" className={styles.mealIcon}>{meal.icon}</span>}
+                          {meal.name[lang]}
+                          {servings > 1 && <span className={styles.servings}>×{servings}</span>}
                         </button>
                       </div>
-                    ))}
-                  </div>
-                ) : (
-                  <span className="italic text-gray-600 text-sm">—</span>
-                )}
-              </div>
+                      <button type="button" className={styles.replace}
+                        onClick={() => replaceMeal(idx, type, meal.slug)}
+                        aria-label={lang === "bg" ? `Смени ${meal.name[lang]}` : `Replace ${meal.name[lang]}`}>
+                        <RefreshCw aria-hidden="true" size={15} />
+                      </button>
+                    </div>
+                  )) : (
+                    <div className={styles.row}>
+                      <h4 className={styles.label}><span aria-hidden="true" className={styles.emoji}>{mealTypeIcons[type]}</span> {mealTypeLabels[type]}</h4>
+                      <span className={styles.calories}>—</span>
+                    </div>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+          <footer className={styles.footer}>
+            {[
+              { label: t.Main.proteinLabel, value: day.total.protein, color: styles.protein },
+              { label: t.Main.carb, value: day.total.carbs, color: styles.carbs },
+              { label: t.Main.fat, value: day.total.fat, color: styles.fat },
+            ].map(({ label, value, color }) => (
+              <span key={label} className={`${styles.macro} ${color}`}>
+                {String(label).replace(/:\s*$/, "")} <span className={styles.value}>{value}g</span>
+              </span>
             ))}
-          </div>
-
-          <div className="grid grid-cols-4 gap-2 border-t border-gray-700 bg-gray-900/60 px-3 py-3 text-center">
-            <div>
-              <div className="font-mono text-sm font-bold text-green-400">{day.total.kcal}</div>
-              <div className="text-[10px] uppercase text-gray-400">kcal</div>
-            </div>
-            <div>
-              <div className="font-mono text-sm font-bold text-blue-300">{day.total.protein}g</div>
-              <div className="text-[10px] uppercase text-gray-400">{shortLabel(t.Main.proteinLabel)}</div>
-            </div>
-            <div>
-              <div className="font-mono text-sm font-bold text-yellow-300">{day.total.carbs}g</div>
-              <div className="text-[10px] uppercase text-gray-400">{shortLabel(t.Main.carb)}</div>
-            </div>
-            <div>
-              <div className="font-mono text-sm font-bold text-pink-300">{day.total.fat}g</div>
-              <div className="text-[10px] uppercase text-gray-400">{shortLabel(t.Main.fat)}</div>
-            </div>
-          </div>
-        </div>
+          </footer>
+        </article>
       ))}
     </div>
   );

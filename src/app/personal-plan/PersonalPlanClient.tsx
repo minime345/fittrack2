@@ -22,7 +22,6 @@ import { downloadPDF } from "./pdfExport";
 import { HeaderNav } from "./components/HeaderNav";
 import { GoalSelector } from "./components/GoalSelector";
 import { ExclusionFilter } from "./components/ExclusionFilter";
-import { WeeklyTable } from "./components/WeeklyTable";
 import { WeeklyCards } from "./components/WeeklyCards";
 import { ShoppingListSection } from "./components/ShoppingListSection";
 import { SiteFooter } from "./components/SiteFooter";
@@ -637,17 +636,7 @@ const changeMealWeight = (weight: number) => {
       </button>
     </div>
   </div>
-  <WeeklyTable
-    t={t}
-    lang={lang}
-    weeklyPlan={weeklyPlan}
-    mealTypeIcons={mealTypeIcons}
-    openMeal={openMeal}
-    replaceMeal={replaceMeal}
-  />
-
-{/* --- ÐœÐ¾Ð±Ð¸Ð»Ð½Ð° Ð²ÐµÑ€ÑÐ¸Ñ: ÐºÐ°Ñ€Ñ‚Ð¸ Ð¿Ð¾ Ð´Ð½Ð¸ --- */}
-<WeeklyCards
+  <WeeklyCards
   t={t}
   lang={lang}
   weeklyPlan={weeklyPlan}

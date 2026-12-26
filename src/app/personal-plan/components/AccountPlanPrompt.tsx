@@ -4,11 +4,17 @@ import Link from "next/link";
 import { Check, UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export function AccountPlanPrompt({ lang }: { lang: "bg" | "en" }) {
   const [signedIn, setSignedIn] = useState(false);
   useEffect(() => {
-    void createClient().auth.getUser().then(({ data }) => setSignedIn(Boolean(data.user)));
+    if (!isSupabaseConfigured) return;
+    let active = true;
+    void createClient().auth.getUser().then(({ data }) => {
+      if (active) setSignedIn(Boolean(data.user));
+    }).catch(() => { /* Keep the guest prompt if the account is unavailable. */ });
+    return () => { active = false; };
   }, []);
   const copy = lang === "bg" ? {
     eyebrow: "Запази напредъка си", title: "Направи плана наистина твой", text: "С акаунт можеш да избереш любимите си ястия и да създадеш нов хранителен план, който ги поставя на първо място. Запази плана, следи теглото си и актуализирай порциите, когато целта ти се промени.", benefits: ["План с предпочитаните от теб ястия", "Запазен режим и любими ястия", "История на теглото и обновени порции"], action: signedIn ? "Отвори акаунта" : "Създай безплатен акаунт",
